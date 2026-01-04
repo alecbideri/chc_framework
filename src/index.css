@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #1E1E1E;
+  --secondary: #404040;
+  --background: #FFFFFF;
+  --surface: #FFFFFF;
+  --text-primary: #1E1E1E;
+  --text-secondary: #6B7280;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  color-scheme: light;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+html {
+  background-color: #FFFFFF;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #F8FAFC;
+  min-height: 100vh;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white border border-gray-200 shadow-sm;
+  }
+  
+  .btn-primary {
+    @apply bg-primary-500 text-white font-semibold 
+           px-6 py-3 shadow-lg shadow-gray-400/25 
+           hover:bg-primary-600 hover:shadow-xl hover:shadow-gray-400/30 
+           active:bg-primary-700 transition-all duration-200;
+  }
+  
+  .btn-secondary {
+    @apply bg-white text-primary-500 font-semibold px-6 py-3 
+           border-2 border-primary-200 hover:border-primary-400 
+           hover:bg-gray-50 transition-all duration-200;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 border-2 border-gray-200 
+           focus:border-primary-500 focus:ring-4 focus:ring-gray-100 
+           outline-none transition-all duration-200 bg-white;
+  }
+  
+  .card {
+    @apply bg-white shadow-sm border border-gray-200;
+  }
+  
+  .score-excellent {
+    @apply text-emerald-600 bg-emerald-50;
+  }
+  
+  .score-good {
+    @apply text-blue-600 bg-blue-50;
+  }
+  
+  .score-moderate {
+    @apply text-amber-600 bg-amber-50;
+  }
+  
+  .score-low {
+    @apply text-red-600 bg-red-50;
+  }
+}
+
+/* Custom Scrollbar - Light theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E1E1E;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333333;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Radar Chart Custom Styles */
+.recharts-polar-grid-angle line {
+  stroke: #E2E8F0;
+}
+
+.recharts-polar-grid-concentric circle {
+  stroke: #E2E8F0;
+}
+
+/* Force light mode on all elements */
+input, select, textarea, button {
+  background-color: #FFFFFF;
+  color: #1E1E1E;
+}
+
+/* Remove any dark mode preferences */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: light;
+  }
+  
+  body {
+    background: #F8FAFC;
+    color: #1E1E1E;
+  }
+}
